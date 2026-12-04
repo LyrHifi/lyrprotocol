@@ -49,7 +49,7 @@ public sealed class WireContractTests
         BitOrder = DsdBitOrder.MsbFirst,
     };
 
-    private static PlayerInfo Info() => new()
+    internal static PlayerInfo Info() => new()
     {
         Version = new PlayerVersion { Version = "0.1.0", Commit = "0123abcd", BuildDate = "2026-11-25" },
         Platform = new PlayerPlatform { Os = "linux", OsVersion = "6.12.0", Arch = "x86_64", HostName = "player" },
@@ -101,7 +101,7 @@ public sealed class WireContractTests
         },
     };
 
-    private static ControlMessage.Hello Hello(string playerId) => new()
+    internal static ControlMessage.Hello Hello(string playerId) => new()
     {
         PlayerId = playerId,
         Name = "test-player",

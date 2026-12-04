@@ -21,8 +21,10 @@ public readonly record struct BufferRequest(BufferRequestUnit Unit, uint Value)
         writer.WriteEndObject();
     }
 
-    internal sealed class Converter : JsonConverter<BufferRequest>
+    /// <summary>The JSON converter of <see cref="BufferRequest"/>: a map of the unit to the size.</summary>
+    public sealed class Converter : JsonConverter<BufferRequest>
     {
+        /// <inheritdoc />
         public override BufferRequest Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             BufferRequestUnit unit;
@@ -42,6 +44,7 @@ public readonly record struct BufferRequest(BufferRequestUnit Unit, uint Value)
             return new BufferRequest(unit, UnitRequest.ReadValue(ref reader));
         }
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, BufferRequest value, JsonSerializerOptions options) =>
             value.Write(writer);
     }
@@ -75,8 +78,10 @@ public readonly record struct PeriodRequest(PeriodRequestUnit Unit, uint Value)
         writer.WriteEndObject();
     }
 
-    internal sealed class Converter : JsonConverter<PeriodRequest>
+    /// <summary>The JSON converter of <see cref="PeriodRequest"/>: a map of the unit to the value.</summary>
+    public sealed class Converter : JsonConverter<PeriodRequest>
     {
+        /// <inheritdoc />
         public override PeriodRequest Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             PeriodRequestUnit unit;
@@ -96,6 +101,7 @@ public readonly record struct PeriodRequest(PeriodRequestUnit Unit, uint Value)
             return new PeriodRequest(unit, UnitRequest.ReadValue(ref reader));
         }
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, PeriodRequest value, JsonSerializerOptions options) =>
             value.Write(writer);
     }

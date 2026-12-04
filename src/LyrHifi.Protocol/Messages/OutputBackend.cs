@@ -74,8 +74,13 @@ public sealed record OutputBackend : IJsonWritable
         writer.WriteEndObject();
     }
 
-    internal sealed class Converter : JsonConverter<OutputBackend>
+    /// <summary>
+    /// The JSON converter of <see cref="OutputBackend"/>: a backend without fields travels as its name, the external
+    /// output as a map from <c>external</c> to its fields.
+    /// </summary>
+    public sealed class Converter : JsonConverter<OutputBackend>
     {
+        /// <inheritdoc />
         public override OutputBackend Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             // A unit variant travels as its name, or as a map from its name to null; the external output as a map
@@ -144,6 +149,7 @@ public sealed record OutputBackend : IJsonWritable
             return backend;
         }
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, OutputBackend value, JsonSerializerOptions options) =>
             ((IJsonWritable)value).Write(writer);
     }

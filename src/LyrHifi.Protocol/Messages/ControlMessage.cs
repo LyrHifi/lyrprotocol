@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using LyrHifi.Protocol.Json;
 
 namespace LyrHifi.Protocol.Messages;
 
@@ -60,7 +61,7 @@ namespace LyrHifi.Protocol.Messages;
 [JsonDerivedType(typeof(LogLines), "log_lines")]
 [JsonDerivedType(typeof(SetLogLevel), "set_log_level")]
 [JsonDerivedType(typeof(LogLevelApplied), "log_level_applied")]
-public abstract partial record ControlMessage
+public abstract partial record ControlMessage : IJsonWritable
 {
     private ControlMessage()
     {
@@ -76,6 +77,8 @@ public abstract partial record ControlMessage
     /// <summary>Writes the message as a JSON object, with <c>type</c> first and the fields in the order of the wire contract.</summary>
     /// <param name="writer">The writer.</param>
     internal abstract void Write(Utf8JsonWriter writer);
+
+    void IJsonWritable.Write(Utf8JsonWriter writer) => Write(writer);
 
     private static TypeError? RequireEpoch(WireU64 epoch) => epoch.Value == 0 ? TypeError.InvalidEpoch : null;
 

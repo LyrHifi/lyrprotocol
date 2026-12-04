@@ -60,11 +60,13 @@ internal static class SnakeCaseEnum<T> where T : struct, Enum
 /// Reads and writes an enum as the snake_case of its member names.
 /// </summary>
 /// <typeparam name="T">The enum type.</typeparam>
-internal sealed class SnakeCaseEnumConverter<T> : JsonConverter<T> where T : struct, Enum
+public sealed class SnakeCaseEnumConverter<T> : JsonConverter<T> where T : struct, Enum
 {
+    /// <inheritdoc />
     public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
         SnakeCaseEnum<T>.Read(ref reader);
 
+    /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
         SnakeCaseEnum<T>.Write(writer, value);
 }

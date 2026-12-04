@@ -97,11 +97,13 @@ public static class ValueList
 /// <summary>
 /// Reads a <see cref="ValueList{T}"/> from a JSON array of non-null items.
 /// </summary>
-internal sealed class ValueListConverterFactory : JsonConverterFactory
+public sealed class ValueListConverterFactory : JsonConverterFactory
 {
+    /// <inheritdoc />
     public override bool CanConvert(Type typeToConvert) =>
         typeToConvert.IsGenericType && typeToConvert.GetGenericTypeDefinition() == typeof(ValueList<>);
 
+    /// <inheritdoc />
     public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options) =>
         (JsonConverter)Activator.CreateInstance(
             typeof(Converter<>).MakeGenericType(typeToConvert.GetGenericArguments()[0]))!;

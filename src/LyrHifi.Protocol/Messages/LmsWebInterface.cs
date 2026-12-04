@@ -28,8 +28,9 @@ public sealed record LmsWebInterface : IJsonWritable
     /// Reads an IPv4 address as four decimal octets without leading zeros and an IPv6 address in the text forms of
     /// RFC 4291, without zone or brackets; writes the canonical text of RFC 5952.
     /// </summary>
-    internal sealed class IpAddressConverter : JsonConverter<IPAddress>
+    public sealed class IpAddressConverter : JsonConverter<IPAddress>
     {
+        /// <inheritdoc />
         public override IPAddress Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             var text = reader.TokenType == JsonTokenType.String
@@ -63,6 +64,7 @@ public sealed record LmsWebInterface : IJsonWritable
             return new IPAddress(bytes);
         }
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, IPAddress value, JsonSerializerOptions options) =>
             WriteAddress(writer, value);
     }
