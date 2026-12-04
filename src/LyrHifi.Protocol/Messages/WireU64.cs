@@ -25,9 +25,13 @@ public readonly record struct WireU64(ulong Value)
         writer.WriteStringValue(digits[..length]);
     }
 
-    /// <summary>Reads only canonical decimal strings: digits, without a leading zero unless the value is 0.</summary>
-    internal sealed class Converter : JsonConverter<WireU64>
+    /// <summary>
+    /// The JSON converter of <see cref="WireU64"/>: it writes a decimal string and reads only canonical decimal strings,
+    /// digits without a leading zero unless the value is 0.
+    /// </summary>
+    public sealed class Converter : JsonConverter<WireU64>
     {
+        /// <inheritdoc />
         public override WireU64 Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             if (reader.TokenType != JsonTokenType.String)
@@ -54,6 +58,7 @@ public readonly record struct WireU64(ulong Value)
                 : throw new JsonException("decimal u64 out of range");
         }
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, WireU64 value, JsonSerializerOptions options) =>
             value.Write(writer);
     }

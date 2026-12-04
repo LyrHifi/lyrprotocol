@@ -40,11 +40,16 @@ public readonly record struct SessionId
     /// <returns>The hex digits.</returns>
     public override string ToString() => value.ToString("x32", null);
 
-    internal sealed class Converter : JsonConverter<SessionId>
+    /// <summary>
+    /// The JSON converter of <see cref="SessionId"/>: it writes and reads exactly 32 lower-case hex digits.
+    /// </summary>
+    public sealed class Converter : JsonConverter<SessionId>
     {
+        /// <inheritdoc />
         public override SessionId Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
             new(HexId.Read(ref reader));
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, SessionId value, JsonSerializerOptions options) =>
             value.Write(writer);
     }
