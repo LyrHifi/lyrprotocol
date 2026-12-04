@@ -18,16 +18,22 @@ public abstract partial record ControlMessage
         public required WireU64 TotalGrantedBytes { get; init; }
 
         /// <inheritdoc />
-        internal override TypeError? Validate() => RequireEpoch(Epoch);
+        internal override TypeError? Validate() => Validate(Epoch);
 
         /// <inheritdoc />
-        internal override void Write(Utf8JsonWriter writer)
+        internal override void Write(Utf8JsonWriter writer) => Write(writer, Session, Epoch, TotalGrantedBytes);
+
+        /// <summary>Checks the fields of a credit, as <see cref="Validate()"/> does.</summary>
+        internal static TypeError? Validate(WireU64 epoch) => RequireEpoch(epoch);
+
+        /// <summary>Writes a credit of these fields, as <see cref="Write(Utf8JsonWriter)"/> does.</summary>
+        internal static void Write(Utf8JsonWriter writer, SessionId session, WireU64 epoch, WireU64 totalGrantedBytes)
         {
             writer.WriteStartObject();
             writer.WriteString("type"u8, "credit"u8);
-            writer.Field("session"u8, Session);
-            writer.Field("epoch"u8, Epoch);
-            writer.Field("total_granted_bytes"u8, TotalGrantedBytes);
+            writer.Field("session"u8, session);
+            writer.Field("epoch"u8, epoch);
+            writer.Field("total_granted_bytes"u8, totalGrantedBytes);
             writer.WriteEndObject();
         }
     }

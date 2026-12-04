@@ -40,6 +40,35 @@ public sealed class FrameWriter
         json.Reset(body);
         message.Write(json);
         json.Flush();
+        WriteBody(destination);
+    }
+
+    /// <summary>
+    /// Writes a complete <see cref="ControlMessage.Credit"/> frame of these fields, without a message object: the
+    /// encoding allocates nothing, for the credit a player grants at every block it plays.
+    /// </summary>
+    /// <param name="session">Session of <see cref="ControlMessage.Welcome"/>.</param>
+    /// <param name="epoch">The epoch, nonzero.</param>
+    /// <param name="totalGrantedBytes">Audio data bytes the bridge may have sent in the epoch so far.</param>
+    /// <param name="destination">The writer that receives the frame.</param>
+    /// <exception cref="ProtocolException"><see cref="ProtocolError.InvalidMessage"/> for a zero epoch.</exception>
+    public void WriteCredit(SessionId session, WireU64 epoch, WireU64 totalGrantedBytes, IBufferWriter<byte> destination)
+    {
+        if (ControlMessage.Credit.Validate(epoch) is { } error)
+        {
+            throw new ProtocolException(ProtocolError.InvalidMessage, messageError: error);
+        }
+
+        body.Clear();
+        json.Reset(body);
+        ControlMessage.Credit.Write(json, session, epoch, totalGrantedBytes);
+        json.Flush();
+        WriteBody(destination);
+    }
+
+    /// <summary>Frames the JSON body just written into <paramref name="destination"/>.</summary>
+    private void WriteBody(IBufferWriter<byte> destination)
+    {
         var written = body.WrittenSpan;
         if (written.Length > ProtocolLimits.MaxControlBody)
         {

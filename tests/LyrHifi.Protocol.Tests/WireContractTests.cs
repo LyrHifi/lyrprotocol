@@ -417,6 +417,27 @@ public sealed class WireContractTests
     }
 
     [Fact]
+    public void CreditFramesWithoutAMessageMatchTheMessageAndAllocateNothing()
+    {
+        var session = Session(3);
+        var expected = Encode(new ControlMessage.Credit { Session = session, Epoch = 7, TotalGrantedBytes = 65536 });
+        var writer = new FrameWriter();
+        var frame = new ArrayBufferWriter<byte>(256);
+        writer.WriteCredit(session, 7, 65536, frame);
+        Assert.Equal(expected, frame.WrittenSpan.ToArray());
+
+        frame.ResetWrittenCount();
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        writer.WriteCredit(session, 7, 131072, frame);
+        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+
+        frame.ResetWrittenCount();
+        Assert.Equal(ProtocolError.InvalidMessage,
+            Assert.Throws<ProtocolException>(() => writer.WriteCredit(session, 0, 1, frame)).Error);
+        Assert.Equal(0, frame.WrittenCount);
+    }
+
+    [Fact]
     public void EncodersAreAllOrNothing()
     {
         var control = new ArrayBufferWriter<byte>();
