@@ -13,8 +13,9 @@ implementation.
 - **Flow** (`Flow/`): the credit and the end-of-stream barrier of an epoch on the player.
 - **Identity** (`Identity/`): player ids and the MAC-style identity derived from them.
 
-The bytes on the wire, JSON included, are those of the Rust crate `lyrhifi-protocol` in LyrDSP.
-`docs/PROTOCOL.md` of LyrDSP describes the protocol.
+The bytes on the wire, JSON included, are those of the Rust crate `lyrhifi-protocol` in LyrDSP, except
+`server_volume`, which takes the place of its `lms_server`. `docs/PROTOCOL.md` of LyrDSP describes the
+protocol.
 
 ## Build
 

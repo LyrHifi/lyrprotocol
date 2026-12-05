@@ -14,7 +14,7 @@ namespace LyrHifi.Protocol.Messages;
 /// it accepts; the bridge answers <see cref="Welcome"/> with the <see cref="SessionId"/> and an
 /// <see cref="AudioToken"/>, or <see cref="Reject"/>. The player opens the audio connection with
 /// <see cref="AttachAudio"/>, and the bridge completes the handshake with <see cref="SessionReady"/> and
-/// <see cref="LmsServer"/>.
+/// <see cref="ServerVolume"/>.
 /// </para>
 /// <para>
 /// An epoch is a continuous stretch of audio in one <see cref="AudioFormat"/>. The bridge opens it with
@@ -30,7 +30,7 @@ namespace LyrHifi.Protocol.Messages;
 [JsonDerivedType(typeof(AttachAudio), "attach_audio")]
 [JsonDerivedType(typeof(AudioAttached), "audio_attached")]
 [JsonDerivedType(typeof(SessionReady), "session_ready")]
-[JsonDerivedType(typeof(LmsServer), "lms_server")]
+[JsonDerivedType(typeof(ServerVolume), "server_volume")]
 [JsonDerivedType(typeof(CapabilitiesChanged), "capabilities_changed")]
 [JsonDerivedType(typeof(PlayerInfoChanged), "player_info_changed")]
 [JsonDerivedType(typeof(Prepare), "prepare")]

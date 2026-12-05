@@ -26,9 +26,6 @@ public enum TypeError
     /// <summary>A <see cref="ControlMessage.Welcome"/> with a zero port or a timeout not above the heartbeat interval.</summary>
     InvalidHandshake,
 
-    /// <summary>An <see cref="ControlMessage.LmsServer"/> with a zero port or invalid credentials.</summary>
-    InvalidLmsServer,
-
     /// <summary>A log request, line or batch out of its bounds.</summary>
     InvalidLog,
 
@@ -59,7 +56,6 @@ public static class TypeErrorExtensions
         TypeError.InvalidEpoch => "stream epoch must be nonzero",
         TypeError.InvalidFormat => "audio format is invalid or unsupported",
         TypeError.InvalidHandshake => "handshake timing or port is invalid",
-        TypeError.InvalidLmsServer => "LMS port or credentials are invalid",
         TypeError.InvalidLog => "log request, line, or batch is invalid",
         TypeError.InvalidPlayerId => "player id is invalid",
         TypeError.InvalidPlayerInfo => "player information is out of bounds",

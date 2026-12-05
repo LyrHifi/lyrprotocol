@@ -698,6 +698,36 @@ public sealed class WireContractTests
         Assert.Equal(ir, DecodeControl(Encode(ir).AsSpan(ProtocolLimits.HeaderLength)));
     }
 
+    [Fact]
+    public void ServerVolumeCarriesWhetherTheVolumeReturns()
+    {
+        const string session = "\"session\":\"07070707070707070707070707070707\"";
+        foreach (var returns in new[] { true, false })
+        {
+            var message = new ControlMessage.ServerVolume { Session = Session(7), Returns = returns };
+            var encoded = Encode(message);
+            var expected = $$"""{"type":"server_volume",{{session}},"returns":{{(returns ? "true" : "false")}}}""";
+            Assert.Equal(Header(FrameKind.Control, expected.Length), encoded.AsSpan(0, ProtocolLimits.HeaderLength).ToArray());
+            Assert.Equal(expected, Encoding.UTF8.GetString(encoded.AsSpan(ProtocolLimits.HeaderLength)));
+            Assert.Equal(message, DecodeControl(encoded.AsSpan(ProtocolLimits.HeaderLength)));
+        }
+
+        Assert.Equal(new ControlMessage.ServerVolume { Session = Session(7), Returns = true },
+            DecodeControl(Encoding.UTF8.GetBytes($$"""{"returns":true,{{session}},"type":"server_volume"}""")));
+        string[] invalid =
+        [
+            $$"""{"type":"server_volume",{{session}}}""",
+            $$"""{"type":"server_volume",{{session}},"returns":null}""",
+            $$"""{"type":"server_volume",{{session}},"returns":1}""",
+            $$"""{"type":"server_volume",{{session}},"returns":true,"web":null}""",
+            $$"""{"type":"lms_server",{{session}},"web":null}""",
+        ];
+        foreach (var json in invalid)
+        {
+            Assert.Equal(ProtocolError.InvalidControl, DecodeControlError(Encoding.UTF8.GetBytes(json)));
+        }
+    }
+
     /// <summary>The bytes as a sequence of two segments that meet at <paramref name="split"/>.</summary>
     private static ReadOnlySequence<byte> SplitAt(byte[] bytes, int split)
     {
